@@ -9,7 +9,8 @@ is the index, not the record.
 
 ## [Unreleased]
 
-Nothing yet.
+- Dependabot cooldown: version updates wait until a release is 7 days old (14 for
+  Python majors) on all four ecosystems. Security updates are unaffected.
 
 ## [0.2.0] - 2026-11-26
 

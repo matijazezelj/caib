@@ -1174,3 +1174,14 @@ MCP annotations. It is a pre-release for the same reason as v0.1.0: no module
 has met a real account (planned next, with temporary test accounts). The
 workspace packages move to 0.2.0. Tag signing and verification are unchanged
 (README "Releases").
+
+## 2026-12-02 — Dependabot cooldown: 7 days, 14 for Python majors
+
+There was no cooldown, so Dependabot proposed releases on the day they shipped.
+Every ecosystem (`github-actions`, `docker`, `docker-compose`, `uv`) now has
+`cooldown.default-days: 7`, and `uv` also has `semver-major-days: 14`.
+Malicious or broken releases are typically yanked within days, and for a
+security tool a week's delay on routine bumps is cheap. Docker tags and Actions
+refs are not semver-parsed, so only the default applies to them. Security
+updates from Dependabot alerts bypass the cooldown, so vulnerability fixes are
+not delayed.
