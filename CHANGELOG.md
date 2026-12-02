@@ -11,6 +11,8 @@ is the index, not the record.
 
 - Dependabot cooldown: version updates wait until a release is 7 days old (14 for
   Python majors) on all four ecosystems. Security updates are unaffected.
+- Dependency bumps: Grafana 13.3.2 (#92), uv 0.13.12 in the Python images (#96),
+  cryptography 50.0.2 and uvicorn 0.54.0 (#97).
 
 ## [0.2.0] - 2026-11-26
 

@@ -112,9 +112,9 @@ Ranked; 1–4 are credential-gated. #5–#7 are done (PRs #4, #5, #16, and the
 - Release confidence: `make test`, `make bench`, `make ha-failover-test`
   (needs `make ha-up` first), `make restore-test`.
 - Images pinned: timescaledb 2.32.1-pg18 (TSL — never the `-oss` builds, CI
-  asserts the license), vector 0.62.0-debian, grafana 13.3.1, HA nodes
+  asserts the license), vector 0.62.0-debian, grafana 13.3.2, HA nodes
   `timescale/timescaledb-ha:pg18.7-ts2.32.1` (ships Patroni + pgBackRest +
-  pg_textsearch), etcd v3.7.4, uv 0.13.10. pg19 has no TimescaleDB build yet.
+  pg_textsearch), etcd v3.7.4, uv 0.13.12. pg19 has no TimescaleDB build yet.
 
 ## Gotchas that cost real time (details in DECISIONS.md / HOWTO)
 
