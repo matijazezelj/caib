@@ -1,5 +1,12 @@
 version: 2
 
+# Cooldown on every ecosystem: a release is offered only once it is 7 days old
+# (14 for Python majors). Most malicious or broken releases are yanked within
+# days, and a SIEM is a bad place to be first. Security updates (Dependabot
+# alerts) ignore cooldown, so vulnerability fixes still arrive immediately.
+# Docker tags and Actions refs are not semver-parsed, so only default-days
+# applies to them.
+
 updates:
   # The workflow `uses:` refs. They are pinned to commit SHAs, which dependabot
   # understands: it rewrites the SHA and the trailing version comment together.
@@ -7,6 +14,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "ci"
 
@@ -21,6 +30,8 @@ updates:
       - /backup
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "deps"
     # One PR across all four directories. Ungrouped, dependabot opened one PR
@@ -40,6 +51,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "deps"
     ignore:
@@ -56,6 +69,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
     commit-message:
       prefix: "deps"
     groups:
