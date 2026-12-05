@@ -14,7 +14,7 @@ SCRATCH_PG=caib-restore-pg
 MARKER="restore-drill-$(date +%s)"
 
 cleanup() {
-  docker rm -f "$SCRATCH_PG" >/dev/null 2>&1 || true
+  docker rm -f -v "$SCRATCH_PG" >/dev/null 2>&1 || true
   docker volume rm "$SCRATCH_VOL" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
@@ -25,9 +25,19 @@ until docker exec "$DB" pg_isready -U postgres -d caib -q 2>/dev/null; do sleep 
 $COMPOSE_B run --rm migrate >/dev/null
 
 echo "== seeding marker + counting events"
+# A fresh volume has no events, and 0 == 0 proves nothing: seed demo data first.
+if [ "$(docker exec "$DB" psql -U postgres -d caib -Atc "SELECT count(*) FROM caib.events")" = 0 ]; then
+  echo "   no events yet, running the demo seed"
+  # connect to the port the container actually published, not .env's guess
+  PG_HOSTPORT=$(docker port "$DB" 5432/tcp | head -1)
+  ( set -a; . ./.env; set +a
+    CAIB_PG_URL="postgresql://caib_app:${CAIB_PG_APP_PASSWORD}@${PG_HOSTPORT}/caib" \
+      uv run python scripts/demo_seed.py >/dev/null )
+fi
 docker exec "$DB" psql -U postgres -d caib -qc \
   "CREATE TABLE IF NOT EXISTS public.restore_marker (v text); INSERT INTO public.restore_marker VALUES ('$MARKER')"
 EVENTS_BEFORE=$(docker exec "$DB" psql -U postgres -d caib -Atc "SELECT count(*) FROM caib.events")
+[ "$EVENTS_BEFORE" -gt 0 ] || { echo "FAIL: no events to back up"; exit 1; }
 
 echo "== stanza-create + full backup"
 docker exec -u postgres "$DB" pgbackrest --stanza=caib stanza-create

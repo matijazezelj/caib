@@ -63,7 +63,7 @@ def pg_server_url() -> str:
         _wait_ready(url)
         yield url
     finally:
-        subprocess.run(["docker", "rm", "-f", name], capture_output=True, check=False)
+        subprocess.run(["docker", "rm", "-f", "-v", name], capture_output=True, check=False)
 
 
 @pytest.fixture()

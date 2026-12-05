@@ -28,6 +28,29 @@ detection:
 """)
 
 
+def test_to_yaml_keeps_drl_attribution():
+    """DRL 1.1 asks that the author and rule link travel with derived rules."""
+    sigma = dict(
+        SIGMA_ROOT_LOGIN,
+        author="Jane Analyst",
+        references=["https://example.org/root-login"],
+    )
+    url = "https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/aws/x.yml"
+    out = to_yaml(convert(sigma, "aws_cloudtrail"), source_url=url)
+    header = out.split("\nid:", 1)[0]
+    assert "# Upstream title: AWS Root Credentials Console Login" in header
+    assert "# Author: Jane Analyst" in header
+    assert f"# Source: {url}" in header
+    assert "Detection Rule License 1.1" in header
+    assert "# Reference: https://example.org/root-login" in header
+    assert "_sigma_meta" not in out
+
+    # a rule that states its own licence keeps it; a missing link is flagged
+    out = to_yaml(convert(dict(sigma, license="MIT"), "aws_cloudtrail"))
+    assert "# License: MIT" in out
+    assert "TODO add the upstream rule URL" in out
+
+
 def test_convert_produces_valid_rule_that_fires(migrated_db, tmp_path):
     rule_yaml = to_yaml(convert(SIGMA_ROOT_LOGIN, "aws_cloudtrail"))
     assert "# Converted from Sigma rule 00000000-0000-4000-8000-000000000001" in rule_yaml

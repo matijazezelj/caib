@@ -52,12 +52,6 @@ Ranked; 1–4 are credential-gated. #5–#7 are done (PRs #4, #5, #16, and the
    - Live-verify the Vector modules first: until the image batch (#72),
      their `${CAIB_PG_URL}` endpoint was never interpolated, so CloudTrail/GCP
      ingestion via Vector has never worked outside tests.
-   - Test containers leak anonymous volumes: `docker rm -f` without `-v` in
-     `tests/conftest.py`, `tests/test_vector_cloudtrail.py`,
-     `scripts/restore_test.sh`.
-   - `make restore-test` passes with 0 events on a fresh volume; seed first.
-   - Sigma converter (`caib_core.sigma.to_yaml`) drops author/link/DRL 1.1
-     attribution that the licence asks to keep.
    - Untested: HA rolling upgrade to pg18.7, HA/Grafana/etcd images on
      amd64, bench on TimescaleDB 2.32.1, `synchronous_mode` (would close the
      10–17s isolated-leader write window `make ha-chaos-test` measures).
@@ -66,8 +60,7 @@ Ranked; 1–4 are credential-gated. #5–#7 are done (PRs #4, #5, #16, and the
    - HIB integration v0.2 slice and the owner's open questions:
      `docs/design/HIB_INTEGRATION.md`.
    - Remaining audit P2: commit signing + tag ruleset, Actions approval for
-     outside contributors, CHANGELOG `docker` dependabot line says three dirs
-     (four since `backup/`).
+     outside contributors.
    - Reviewer items not started: Entra ID module, Prowler findings, wider
      Sigma compatibility, HIB integration build (design done).
 9. Optional: Phase 9 archive tier (pg_lake spike first, spec AC at the
