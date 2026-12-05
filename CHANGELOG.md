@@ -9,6 +9,13 @@ is the index, not the record.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-05
+
+Patch pre-release: fixes and dependency updates, no new features and no
+migrations. Upgrading from 0.2.0 is `git pull && make up`.
+
+- `make demo` no longer lets `.env` override variables set in the shell, so
+  `CAIB_PG_PORT=55432 make demo` reaches a stack started on that port.
 - Dependabot cooldown: version updates wait until a release is 7 days old (14 for
   Python majors) on all four ecosystems. Security updates are unaffected.
 - Dependency bumps: Grafana 13.3.2 (#92), uv 0.13.12 in the Python images (#96),

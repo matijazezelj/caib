@@ -26,8 +26,11 @@ test:
 bench:
 	uv run python scripts/bench.py
 
+# Variables already set in the shell win over .env, as they do for docker compose
+# (e.g. CAIB_PG_PORT=55432 make up && CAIB_PG_PORT=55432 make demo).
 demo: .env
-	@set -a; . ./.env; set +a; uv run python scripts/demo_seed.py
+	@saved="$$(export -p)"; set -a; . ./.env; set +a; eval "$$saved"; \
+	  uv run python scripts/demo_seed.py
 
 ha-up: .env
 	@bash scripts/preflight.sh
