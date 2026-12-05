@@ -326,6 +326,6 @@ def test_s3_sqs_localstack_end_to_end(migrated_db, tmp_path):
                 N_RECORDS, N_RECORDS, 0,
             )
     finally:
-        subprocess.run(["docker", "rm", "-f", vec_name], capture_output=True, check=False)
-        subprocess.run(["docker", "rm", "-f", ls_name], capture_output=True, check=False)
+        subprocess.run(["docker", "rm", "-f", "-v", vec_name], capture_output=True, check=False)
+        subprocess.run(["docker", "rm", "-f", "-v", ls_name], capture_output=True, check=False)
         subprocess.run(["docker", "network", "rm", net_name], capture_output=True, check=False)

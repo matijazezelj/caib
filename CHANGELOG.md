@@ -13,6 +13,15 @@ is the index, not the record.
   Python majors) on all four ecosystems. Security updates are unaffected.
 - Dependency bumps: Grafana 13.3.2 (#92), uv 0.13.12 in the Python images (#96),
   cryptography 50.0.2 and uvicorn 0.54.0 (#97).
+- Sigma converter: the generated rule now starts with the upstream rule's id,
+  title, author, link (`--source-url`), licence and references, as the
+  Detection Rule License 1.1 asks. Before, only the id was kept.
+- `make restore-test` seeds demo data when the database is empty and fails on
+  0 events. Before, a fresh volume passed by comparing 0 with 0.
+- Test containers and the restore drill's scratch Postgres are removed with
+  their anonymous volumes (`docker rm -f -v`); they used to pile up.
+- Fixed the 0.1.0 entry: Dependabot watches four Dockerfile directories, not
+  three.
 
 ## [0.2.0] - 2026-11-26
 
@@ -262,7 +271,7 @@ below).
 
 - Bumped `actions/checkout` to v7.0.1 and `astral-sh/setup-uv` to v10.0.1, off
   the deprecated Node 20 runtimes, and pinned both to full commit SHAs.
-- Added `.github/dependabot.yml`: weekly `github-actions`, `docker` (the three
+- Added `.github/dependabot.yml`: weekly `github-actions`, `docker` (the four
   Dockerfile directories), `docker-compose` (the six stack image pins) and `uv`
   (the workspace lock, minor and patch grouped).
 - Added `scripts/check_image_pins.sh`, which inventories every image reference
