@@ -203,7 +203,7 @@ services:
     restart: unless-stopped
 
   vector-aws-cloudtrail:
-    image: timberio/vector:0.62.0-debian
+    image: timberio/vector:0.63.0-debian
     profiles: ["aws_cloudtrail"]
     command:
       - --config
@@ -229,7 +229,7 @@ services:
     restart: unless-stopped
 
   vector-gcp-audit:
-    image: timberio/vector:0.62.0-debian
+    image: timberio/vector:0.63.0-debian
     profiles: ["gcp_audit"]
     command:
       - --config
