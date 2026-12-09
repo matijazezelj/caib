@@ -1,7 +1,7 @@
 # Build from the repo root: docker build -f pollers/Dockerfile .
 #
 # Same two-stage shape as core/Dockerfile — see the comments there.
-FROM ghcr.io/astral-sh/uv:0.13.12 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
 
 FROM python:3.14-slim AS builder
 COPY --from=uv /uv /usr/local/bin/uv
