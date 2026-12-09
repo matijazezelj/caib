@@ -16,7 +16,7 @@ jobs:
       # major/minor tags at v8, and a SHA is the only ref a tag cannot be
       # moved out from under. Bump the SHA and the trailing comment together.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - run: uv run ruff check .
 
   test:
@@ -40,7 +40,7 @@ jobs:
       CAIB_TEST_PG_URL: postgresql://postgres:ci@localhost:5432/caib
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - run: uv sync
       - run: uv run pytest -q
 
