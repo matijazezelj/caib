@@ -9,6 +9,15 @@ is the index, not the record.
 
 ## [Unreleased]
 
+- Images: TimescaleDB 2.32.2 (compose, backup, CI, tests, bench) and HA
+  `timescaledb-ha:pg18.7-ts2.32.2`, Vector 0.63.0, Grafana 13.4.0 (#106),
+  etcd 3.7.5 (#108), uv 0.13.15 in the Python images. One PR bumps every copy
+  of each pin, replacing Dependabot's #101, #103 and #109, which each changed
+  one copy and failed `check_image_pins.sh`. Existing volumes: `migrate`
+  updates the extension to 2.32.2.
+- Python: boto3, httpx 0.29.0, fastapi 0.166.0, uvicorn 0.56.0 (#110);
+  `astral-sh/setup-uv` 10.4.2 in CI (#107).
+
 ## [0.2.1] - 2026-12-05
 
 Patch pre-release: fixes and dependency updates, no new features and no

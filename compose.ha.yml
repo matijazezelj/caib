@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
 
   spilo1: &spilo
-    image: timescale/timescaledb-ha:pg18.7-ts2.32.1
+    image: timescale/timescaledb-ha:pg18.7-ts2.32.2
     command: ["patroni", "/etc/patroni.yml"]
     environment: &spilo_env
       PATRONI_NAME: spilo1

@@ -54,7 +54,7 @@ Ranked; 1–4 are credential-gated. #5–#7 are done (PRs #4, #5, #16, and the
      their `${CAIB_PG_URL}` endpoint was never interpolated, so CloudTrail/GCP
      ingestion via Vector has never worked outside tests.
    - Untested: HA rolling upgrade to pg18.7, HA/Grafana/etcd images on
-     amd64, bench on TimescaleDB 2.32.1, `synchronous_mode` (would close the
+     amd64, bench on TimescaleDB 2.32.2, `synchronous_mode` (would close the
      10–17s isolated-leader write window `make ha-chaos-test` measures).
    - Detect crash-restarts 7–8× per hard failover (reconnect without
      backoff); harmless, noisy.
@@ -105,10 +105,10 @@ Ranked; 1–4 are credential-gated. #5–#7 are done (PRs #4, #5, #16, and the
   / `make down`. Volumes persist across down/up.
 - Release confidence: `make test`, `make bench`, `make ha-failover-test`
   (needs `make ha-up` first), `make restore-test`.
-- Images pinned: timescaledb 2.32.1-pg18 (TSL — never the `-oss` builds, CI
-  asserts the license), vector 0.62.0-debian, grafana 13.3.2, HA nodes
-  `timescale/timescaledb-ha:pg18.7-ts2.32.1` (ships Patroni + pgBackRest +
-  pg_textsearch), etcd v3.7.4, uv 0.13.12. pg19 has no TimescaleDB build yet.
+- Images pinned: timescaledb 2.32.2-pg18 (TSL — never the `-oss` builds, CI
+  asserts the license), vector 0.63.0-debian, grafana 13.4.0, HA nodes
+  `timescale/timescaledb-ha:pg18.7-ts2.32.2` (ships Patroni + pgBackRest +
+  pg_textsearch), etcd v3.7.5, uv 0.13.15. pg19 has no TimescaleDB build yet.
 
 ## Gotchas that cost real time (details in DECISIONS.md / HOWTO)
 
