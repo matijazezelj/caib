@@ -1185,3 +1185,33 @@ security tool a week's delay on routine bumps is cheap. Docker tags and Actions
 refs are not semver-parsed, so only the default applies to them. Security
 updates from Dependabot alerts bypass the cooldown, so vulnerability fixes are
 not delayed.
+
+## 2026-12-16 — Image batch: TimescaleDB 2.32.2, Vector 0.63, Grafana 13.4, etcd 3.7.5
+
+Dependabot opened one PR per pin location, and `check_image_pins.sh` failed
+the TimescaleDB, Vector and base-image PRs because each changed only one copy
+of a pin. That is the check working: one PR now bumps every copy, and the
+Dependabot PRs are closed in its favour. HA moves to `pg18.7-ts2.32.2` with
+dev, so both run the same TimescaleDB.
+
+What was checked, because the release notes touch things CAIB relies on:
+
+- **TimescaleDB 2.32.2** blocks background jobs owned by a superuser when the
+  database owner is not one (#11213), and `create_hypertable` now requires
+  table ownership (#11170). CAIB's six policy jobs are owned by `caib_app`
+  and the database owner is `postgres`, so neither applies. Tested locally:
+  an in-place upgrade from a 2.32.1 volume (`migrate` ran
+  `ALTER EXTENSION timescaledb UPDATE`) and a fresh volume both loaded the
+  demo (9046 events, 40 alerts), and every CAIB job reported `Success` on
+  2.32.2. The `policy_telemetry` job fails the same way on 2.32.1 (no
+  outbound telemetry); unrelated.
+- **Vector 0.63**'s one breaking change is in how VRL reads metric events.
+  CAIB's pipelines carry only log events, so no VRL changes. The `postgres`
+  sink gained `on_conflict` (default `error`, unchanged).
+- **httpx 0.29** only raises the minimum Python to 3.10; CAIB needs 3.12.
+- **Grafana 13.4.0**: all 10 provisioned dashboards load and the health check
+  passes. No dashboard changes.
+- **HA on etcd 3.7.5 and `pg18.7-ts2.32.2`**: `make ha-failover-test` and
+  `make ha-chaos-test` passed (stop, kill, partition): 0 lost acknowledged
+  writes, detection continuous, no split brain; all three nodes on 2.32.2.
+
