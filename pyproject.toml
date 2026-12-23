@@ -8,9 +8,9 @@ dependencies = ["caib-core", "caib-pollers", "caib-agentapi"]
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
-    "ruff>=0.17.6",
-    "pyyaml>=6.0.4",
-    "boto3>=1.44.21",
+    "ruff>=0.17.7",
+    "pyyaml>=6.0.5",
+    "boto3>=1.45.1",
 ]
 
 [tool.uv]
