@@ -5,7 +5,7 @@ description = "CAIB pollers: one image, CAIB_MODULE selects the module"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 dependencies = [
-    "psycopg[binary]>=3.3.9",
+    "psycopg[binary]>=3.3.10",
     "httpx>=0.29.0",
     # RS256 for service-account JWTs (google_workspace); never hand-roll crypto.
     "cryptography>=50.0.2",

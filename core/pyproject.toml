@@ -5,7 +5,7 @@ description = "CAIB core: migrate / loader / detect entrypoints"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 dependencies = [
-    "psycopg[binary]>=3.3.9",
+    "psycopg[binary]>=3.3.10",
     "pyyaml>=6.0.4",
 ]
 
