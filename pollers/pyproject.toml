@@ -8,7 +8,7 @@ dependencies = [
     "psycopg[binary]>=3.3.9",
     "httpx>=0.29.0",
     # RS256 for service-account JWTs (google_workspace); never hand-roll crypto.
-    "cryptography>=50.0.2",
+    "cryptography>=51.0.1",
 ]
 
 [project.scripts]
