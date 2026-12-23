@@ -8,7 +8,7 @@ dependencies = [
     "caib-core",
     # [pool] pulls psycopg_pool; both transports hold a small pool rather than
     # reconnecting per request.
-    "psycopg[binary,pool]>=3.3.9",
+    "psycopg[binary,pool]>=3.3.10",
     "fastapi>=0.166.0",
     "uvicorn>=0.54.0",
     # 2.x, not 1.x: this uses MCPServer, Tool.input_schema and
